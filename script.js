@@ -878,7 +878,11 @@ function closeModal(){
 
 function trapModalFocus(e){
   if(e.key!=='Tab'||!D.mO||!D.mO.classList.contains('active'))return;
-  var focusable=Array.prototype.slice.call(D.mO.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled],[tabindex]:not([tabindex="-1"]')));
+ var focusable = Array.prototype.slice.call(
+  D.mO.querySelectorAll(
+    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+  )
+);
   if(!focusable.length){e.preventDefault();if(D.mB)D.mB.focus();return;}
   var first=focusable[0],last=focusable[focusable.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
