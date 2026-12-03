@@ -1,0 +1,98 @@
+/* Seasonal layer only; the banner remains in normal document flow. */
+#newyear-layer {
+  position: relative;
+  z-index: 1;
+}
+
+.newyear-banner {
+  min-height: 44px;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  background: linear-gradient(100deg, #10243d, #17618a 50%, #10243d);
+  color: #fff;
+  text-align: center;
+  font: 600 14px/1.35 Inter, sans-serif;
+}
+
+#newyear-countdown {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.newyear-santa,
+.newyear-tree,
+.newyear-decorations {
+  position: fixed;
+  pointer-events: none;
+  user-select: none;
+}
+
+.newyear-santa {
+  z-index: 15;
+  top: 50px;
+  left: 0;
+  font-size: 28px;
+  line-height: 1;
+  animation: newyear-santa-flight 26s ease-in-out infinite alternate;
+}
+
+.newyear-tree {
+  z-index: 15;
+  right: 12px;
+  bottom: 12px;
+  font-size: 32px;
+  line-height: 1;
+  transform-origin: bottom center;
+  animation: newyear-tree-sway 4s ease-in-out infinite;
+}
+
+.newyear-decorations {
+  z-index: 10;
+  inset: 0;
+  overflow: hidden;
+}
+
+.newyear-decoration {
+  position: absolute;
+  top: -32px;
+  left: var(--x);
+  opacity: .7;
+  font-size: var(--size, 17px);
+  animation: newyear-fall var(--duration, 18s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes newyear-santa-flight {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw - 3rem)); }
+}
+
+@keyframes newyear-tree-sway {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes newyear-fall {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  12% { opacity: .75; }
+  88% { opacity: .65; }
+  100% { transform: translateY(110vh) rotate(160deg); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .newyear-banner { min-height: 40px; padding: 7px 8px; font-size: 12px; }
+  .newyear-santa { top: 46px; font-size: 23px; }
+  .newyear-tree { right: 8px; bottom: 8px; font-size: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newyear-santa,
+  .newyear-tree,
+  .newyear-decoration {
+    animation: none !important;
+  }
+  .newyear-decoration { display: none; }
+}
